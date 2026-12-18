@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Tuft: Touch Grass</title>
+<meta name="description" content="Tuft interrupts your scroll. Walk, read or go outside to get it back. Free on Android.">
+<meta property="og:title" content="Tuft: Touch Grass">
+<meta property="og:description" content="Your new screen-time gremlin. Free on Google Play.">
+<meta property="og:image" content="https://saedhalteh27.github.io/tuft-privacy/get/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#0E1117; --card:#171C26; --text:#E8ECF3; --muted:#A3ADC0; --sage:#A9C48A; --lime:#D2F84F; --ink:#0E1117; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; padding:24px; }
+  .card { width:100%; max-width:380px; text-align:center; }
+  img.icon { width:120px; height:120px; border-radius:28px; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+  h1 { font-size:28px; line-height:1.15; margin:20px 0 8px; letter-spacing:-.02em; }
+  h1 span { background:var(--lime); color:var(--ink); padding:0 6px; border-radius:8px; }
+  p { color:var(--muted); font-size:16px; line-height:1.45; margin:0 0 24px; }
+  a.btn { display:block; background:var(--sage); color:var(--ink); text-decoration:none; font-weight:700; font-size:18px;
+          padding:18px; border-radius:999px; border:2px solid var(--ink); box-shadow:0 4px 0 #000; }
+  a.btn:active { transform:translateY(2px); box-shadow:0 2px 0 #000; }
+  .small { font-size:14px; margin-top:18px; }
+  .small a { color:var(--text); }
+  .hint { display:none; background:var(--card); border-radius:16px; padding:14px; margin-top:18px; font-size:14px; color:var(--muted); }
+  .hint.show { display:block; }
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="icon" src="icon.png" alt="Tuft, a lime-green grass gremlin holding a tiny phone">
+  <h1>Your new screen-time <span>gremlin</span> is here.</h1>
+  <p>Tuft interrupts your scroll. Walk, read or go outside to get it back. Free, no ads, no account.</p>
+  <a id="go" class="btn" href="https://play.google.com/store/apps/details?id=app.touchgrass">Get it on Google Play</a>
+  <div id="ios" class="hint">Tuft is Android only for now. iPhone is on the way.</div>
+  <div id="inapp" class="hint">Nothing happened? Tap <b>⋮</b> at the top, then <b>Open in browser</b>, and tap the button again.</div>
+  <p class="small">Or open it in your browser: <a href="https://play.google.com/store/apps/details?id=app.touchgrass">play.google.com</a></p>
+</main>
+<script>
+(function () {
+  var WEB = "https://play.google.com/store/apps/details?id=app.touchgrass";
+  // Android: an intent link hands the tap to the Play Store app, even inside Instagram's own browser.
+  var INTENT = "intent://details?id=app.touchgrass#Intent;scheme=market;package=com.android.vending;" +
+               "S.browser_fallback_url=" + encodeURIComponent(WEB) + ";end";
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua);
+  var inApp = /Instagram|FBAN|FBAV|TikTok|musical_ly|Snapchat/i.test(ua);
+  var btn = document.getElementById("go");
+  if (android) {
+    btn.href = INTENT;
+    if (inApp) {
+      btn.addEventListener("click", function () {
+        setTimeout(function () { document.getElementById("inapp").className = "hint show"; }, 2000);
+      });
+    }
+  } else if (ios) {
+    document.getElementById("ios").className = "hint show";
+  }
+})();
+</script>
+</body>
+</html>
